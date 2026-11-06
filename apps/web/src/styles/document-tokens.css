@@ -1,0 +1,36 @@
+:root {
+  --doc-bg: #ffffff;
+  --doc-bg-secondary: #faf9f6;
+  --doc-card: #ffffff;
+  --doc-line: #e8e4dc;
+
+  --doc-ink: #1a1a2e;
+  --doc-mute: #5a5a72;
+
+  --doc-gold: #b8923f;
+  --doc-gold-light: #d4b06a;
+  --doc-gold-dark: #8a6d2a;
+
+  --doc-acc: #2d3a8c;
+  --doc-ok: #0d6e4f;
+  --doc-bad: #b3352a;
+
+  --doc-shadow: none;
+
+  --doc-font-heading: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --doc-font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --doc-font-mono: 'JetBrains Mono', 'SF Mono', 'Cascadia Code', monospace;
+
+  --doc-page-width: 210mm;
+  --doc-page-height: 297mm;
+  --doc-margin-top: 25mm;
+  --doc-margin-bottom: 25mm;
+  --doc-margin-left: 25mm;
+  --doc-margin-right: 25mm;
+
+  --doc-space-xs: 2mm;
+  --doc-space-sm: 4mm;
+  --doc-space-md: 8mm;
+  --doc-space-lg: 12mm;
+  --doc-space-xl: 20mm;
+}
