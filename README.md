@@ -1,44 +1,48 @@
-# Project Documentation Generator
+# DocForge - AI Project Documentation Generator
 
-AI-powered documentation generator for software projects.
+Upload a project **ZIP** (any size) and get a professional, structured document:
+cover page, abstract, table of contents with page numbers, 13 chapters (introduction, tech stack,
+architecture, core features, data structures & algorithms, data design, API/UI, workflow, security,
+installation, testing, limitations, conclusion) and **screenshot slots** that tell you exactly which
+screen to capture. Export as **PDF** (real vector PDF via pdfmake - no `window.print`), **Word (.docx)** or Markdown.
 
-## Tech Stack
-
-- Frontend: React, TypeScript, Vite
-- Backend: Node.js, Express, TypeScript (ES modules)
-- Monorepo: npm workspaces
-
-## Getting Started
+## Run it
 
 ```bash
-npm install
-cp .env.example .env
-npm run dev
+npm run install:all     # installs root, server and client dependencies
+npm run dev             # API on :3002 + web app on http://localhost:5174
 ```
 
-## Project Structure
+Production style (single port):
 
-See [docs/architecture.md](docs/architecture.md) for full architecture details.
+```bash
+npm run build           # builds the web app
+npm start               # http://localhost:3002
+```
 
-See [docs/design-system.md](docs/design-system.md) for the design system specification.
+Configuration lives in `.env` (your Gemini key is already there). No Gemini key handy? Try the whole UI with a fake AI:
 
-See [docs/project-scanner.md](docs/project-scanner.md) for the Phase 3 scanner specification.
+```bash
+AI_PROVIDER=mock npm run dev
+```
 
-## Scripts
+## How it works
 
-- `npm run dev` - Run both API and web dev servers
-- `npm run dev:api` - Run only the API server
-- `npm run dev:web` - Run only the web dev server
-- `npm run build` - Build all packages
-- `npm run lint` - Lint all code
-- `npm run typecheck` - Type-check all packages
-- `npm run test` - Run tests
+1. **Upload** - the ZIP is streamed straight to disk (no size limit, no memory buffering). `node_modules`, build folders and binaries are skipped without being extracted.
+2. **Scan** - languages, line counts, dependency manifests, endpoints, env variables and data-structure/algorithm signals (heaps, trees, graphs, queues, caches, sorting, matching engines...) are detected statically.
+3. **Understand** - one AI call builds a project profile (what it is, features, architecture style, which structures/algorithms are really used).
+4. **Write** - one AI call **per chapter**, each fed with the most relevant code for that chapter. Chapters that come back too thin get an automatic expansion pass. Progress is shown live; failed chapters can be regenerated individually.
+5. **Edit** - click any text to edit it, delete blocks, upload/paste screenshots into the slots, regenerate a chapter. Everything autosaves.
+6. **Export** - PDF / Word / Markdown. The "PDF preview" tab shows exactly what the PDF will look like.
 
-## Phases
+The writing prompts forbid file paths and file-by-file listings: the document explains **what the system does, how each mechanism works,
+which data structures/algorithms solve which problem, and which stack is used**.
 
-This project is built in controlled phases:
+## Layout
 
-- Phase 0: Project architecture and structure (complete)
-- Phase 1: UI foundation and Premium Gold design system (complete)
-- Phase 2: Project import and ingestion (complete)
-- Phase 3: Universal project scanner (complete)
+```
+server/   Express API: streaming upload, zip scanner, analysis, Gemini client, prompts, pipeline
+client/   React + Vite web app, pdfmake/docx exporters
+shared/   Types and the tiny inline-markup parser used by the preview, PDF and Word exporters
+storage/  (created at runtime) uploads, jobs and generated documents
+```
